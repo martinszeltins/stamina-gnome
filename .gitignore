@@ -1,0 +1,7 @@
+/.flatpak/
+/.flatpak-builder/
+/.native/
+/_build/
+/dist/
+__pycache__/
+*.pyc

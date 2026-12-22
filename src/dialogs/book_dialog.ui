@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <requires lib="Adw" version="1.0"/>
+
+  <!-- IDD_BOOK; labels are the original strings from Language/en.ini [BOOK] and [MISC]. -->
+  <template class="StaminaBookDialog" parent="AdwDialog">
+    <property name="title">Selects file for the External file Mode</property>
+    <property name="content-width">620</property>
+    <property name="content-height">640</property>
+    <property name="child">
+      <object class="AdwToolbarView">
+        <child type="top">
+          <object class="AdwHeaderBar"/>
+        </child>
+        <property name="content">
+          <object class="GtkBox">
+            <property name="orientation">vertical</property>
+            <property name="spacing">18</property>
+            <property name="margin-start">12</property>
+            <property name="margin-end">12</property>
+            <property name="margin-top">6</property>
+            <property name="margin-bottom">12</property>
+            <child>
+              <object class="AdwPreferencesGroup">
+                <property name="title">File path</property>
+                <child>
+                  <object class="GtkBox">
+                    <property name="spacing">6</property>
+                    <child>
+                      <object class="GtkEntry" id="path_entry">
+                        <property name="hexpand">True</property>
+                        <property name="editable">False</property>
+                        <property name="can-focus">False</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkButton">
+                        <property name="label">Browse…</property>
+                        <signal name="clicked" handler="on_browse_clicked"/>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkLabel" id="size_label">
+                    <property name="xalign">0</property>
+                    <property name="margin-top">6</property>
+                    <style>
+                      <class name="dim-label"/>
+                    </style>
+                  </object>
+                </child>
+              </object>
+            </child>
+            <child>
+              <object class="AdwPreferencesGroup">
+                <property name="title">Current position</property>
+                <property name="vexpand">True</property>
+                <child>
+                  <object class="GtkBox">
+                    <property name="spacing">6</property>
+                    <child>
+                      <object class="GtkLabel">
+                        <property name="label">Position:</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkSpinButton" id="position_spin">
+                        <property name="numeric">True</property>
+                        <property name="width-chars">8</property>
+                        <property name="adjustment">
+                          <object class="GtkAdjustment" id="position_adjustment">
+                            <property name="step-increment">1</property>
+                            <property name="page-increment">100</property>
+                          </object>
+                        </property>
+                        <signal name="value-changed" handler="on_position_edited"/>
+                        <signal name="activate" handler="on_go_clicked"/>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkButton" id="go_button">
+                        <property name="label">Go!</property>
+                        <property name="visible">False</property>
+                        <signal name="clicked" handler="on_go_clicked"/>
+                        <style>
+                          <class name="suggested-action"/>
+                        </style>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkButton">
+                        <property name="label">&lt;= cursor position</property>
+                        <signal name="clicked" handler="on_cursor_position_clicked"/>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkBox">
+                        <property name="hexpand">True</property>
+                        <property name="halign">end</property>
+                        <style>
+                          <class name="linked"/>
+                        </style>
+                        <child>
+                          <object class="GtkButton">
+                            <property name="icon-name">go-up-symbolic</property>
+                            <property name="tooltip-text">Previous page</property>
+                            <signal name="clicked" handler="on_previous_page_clicked"/>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="GtkButton">
+                            <property name="icon-name">go-down-symbolic</property>
+                            <property name="tooltip-text">Next page</property>
+                            <signal name="clicked" handler="on_next_page_clicked"/>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkScrolledWindow">
+                    <property name="vexpand">True</property>
+                    <property name="margin-top">6</property>
+                    <property name="has-frame">True</property>
+                    <property name="min-content-height">300</property>
+                    <property name="child">
+                      <object class="GtkTextView" id="page_view">
+                        <property name="editable">False</property>
+                        <property name="monospace">True</property>
+                        <property name="wrap-mode">word-char</property>
+                        <property name="left-margin">6</property>
+                        <property name="right-margin">6</property>
+                        <property name="top-margin">6</property>
+                        <property name="bottom-margin">6</property>
+                      </object>
+                    </property>
+                  </object>
+                </child>
+              </object>
+            </child>
+            <child>
+              <object class="GtkBox">
+                <property name="spacing">6</property>
+                <property name="halign">center</property>
+                <property name="homogeneous">True</property>
+                <child>
+                  <object class="GtkButton">
+                    <property name="label">Cancel</property>
+                    <property name="width-request">140</property>
+                    <signal name="clicked" handler="on_cancel_clicked"/>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkButton" id="ok_button">
+                    <property name="label">OK</property>
+                    <signal name="clicked" handler="on_ok_clicked"/>
+                    <style>
+                      <class name="suggested-action"/>
+                    </style>
+                  </object>
+                </child>
+              </object>
+            </child>
+          </object>
+        </property>
+      </object>
+    </property>
+  </template>
+</interface>

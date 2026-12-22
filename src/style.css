@@ -1,0 +1,115 @@
+/* The window itself is invisible: only the main frame and the keyboard
+ * docked under it are drawn, the rest shows (and clicks through to) the desktop. */
+window.stamina-window,
+window.stamina-window.csd,
+window.stamina-window.background {
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+  outline: none;
+}
+
+/* Dialogs would dim the whole window, including the see-through area
+ * beside the keyboard, so they float without dimming. */
+window.stamina-window floating-sheet > dimming {
+  opacity: 0;
+}
+
+.main-frame {
+  background-color: @window_bg_color;
+  border-radius: 12px 12px 0 0;
+  box-shadow: 0 2px 8px 1px alpha(black, 0.35);
+}
+
+/* The header bar and the menu bar below it read as one title area. */
+.main-frame headerbar {
+  box-shadow: none;
+}
+
+/* The classic menu bar: START, Mode, Progress, Options, Users, Help. */
+.menu-row {
+  background-color: @headerbar_bg_color;
+  color: @headerbar_fg_color;
+  padding: 0 2px;
+}
+
+/* Child selectors only, so the menus popping out of these buttons keep
+ * the normal libadwaita look. */
+.menu-row > button.menu-bar-item,
+.menu-row > menubutton.menu-bar-item > button {
+  min-height: 0;
+  min-width: 0;
+  padding: 2px 7px;
+  margin: 1px 0;
+  border-radius: 4px;
+}
+
+.menu-row > button.menu-bar-item > label,
+.menu-row > menubutton.menu-bar-item > button label {
+  font-size: 9pt;
+  font-weight: normal;
+}
+
+/* START and Progress were drawn in bold by the original. */
+.menu-row > button.menu-bar-item.bold > label {
+  font-weight: bold;
+}
+
+/* Holds the focus so that no button has it; that needs no outline. */
+.result-content:focus-visible {
+  outline: none;
+}
+
+/* The result dialog's title strips (``CResultDlg``: rgbBg and rgbTxt). */
+.result-title {
+  background-color: rgb(51, 102, 172);
+  color: rgb(250, 250, 248);
+  font-weight: bold;
+  padding: 4px;
+}
+
+.result-value {
+  color: @accent_color;
+  font-weight: bold;
+}
+
+/* The progress dialog kept the Courier New lines of ``IDD_PROGRESS``. */
+.progress-list row,
+.progress-statistics {
+  font-family: "Courier New", "Liberation Mono", monospace;
+}
+
+.progress-list row {
+  min-height: 0;
+  padding: 1px 6px;
+}
+
+.progress-list row:selected {
+  background-color: @accent_bg_color;
+  color: @accent_fg_color;
+}
+
+/* "desktop" in Settings: the picture area shows whatever is behind the window. */
+.main-frame.desktop-picture {
+  background-color: transparent;
+}
+
+.settings-heading {
+  font-weight: bold;
+}
+
+.lesson-text {
+  font-family: "Courier New", "TeX Gyre Cursor", monospace;
+}
+
+.lesson-list {
+  font-family: Verdana, "DejaVu Sans", sans-serif;
+}
+
+.stage .clock {
+  margin: 5px 9px 0 0;
+}
+
+.stage .user-name {
+  margin: 0 0 1px 5px;
+}

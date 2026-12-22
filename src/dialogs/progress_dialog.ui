@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <requires lib="Adw" version="1.0"/>
+
+  <!-- IDD_PROGRESS; labels are the original strings from Language/en.ini [PROGRESS] and [MISC]. -->
+  <template class="StaminaProgressDialog" parent="AdwDialog">
+    <property name="title">Progress</property>
+    <property name="child">
+      <object class="AdwToolbarView">
+        <child type="top">
+          <object class="AdwHeaderBar"/>
+        </child>
+        <property name="content">
+          <object class="GtkBox">
+            <property name="spacing">12</property>
+            <property name="margin-start">12</property>
+            <property name="margin-end">12</property>
+            <property name="margin-bottom">12</property>
+            <child>
+              <object class="GtkScrolledWindow" id="result_scroll">
+                <property name="hscrollbar-policy">never</property>
+                <property name="has-frame">True</property>
+                <property name="child">
+                  <object class="GtkListBox" id="result_list">
+                    <property name="selection-mode">multiple</property>
+                    <property name="activate-on-single-click">False</property>
+                    <signal name="selected-rows-changed" handler="on_list_selection_changed"/>
+                    <style>
+                      <class name="progress-list"/>
+                    </style>
+                  </object>
+                </property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkBox">
+                <property name="orientation">vertical</property>
+                <property name="spacing">8</property>
+                <child>
+                  <object class="GtkFrame">
+                    <property name="child">
+                      <object class="StaminaGraphView" id="graph">
+                        <property name="width-request">360</property>
+                        <property name="height-request">240</property>
+                        <property name="margin-start">4</property>
+                        <property name="margin-end">4</property>
+                        <property name="margin-top">4</property>
+                        <property name="margin-bottom">4</property>
+                        <signal name="selection-changed" handler="on_graph_selection_changed"/>
+                      </object>
+                    </property>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkBox">
+                    <property name="spacing">6</property>
+                    <child>
+                      <object class="GtkLabel">
+                        <property name="label">X:</property>
+                        <style>
+                          <class name="dim-label"/>
+                        </style>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkCheckButton" id="sessions_radio">
+                        <property name="label">sessions</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkCheckButton" id="days_radio">
+                        <property name="label">days</property>
+                        <property name="group">sessions_radio</property>
+                        <signal name="toggled" handler="on_view_toggled"/>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkBox">
+                        <property name="hexpand">True</property>
+                      </object>
+                    </child>
+                    <child>
+                      <!-- BS_LEFTTEXT: the "o" sits left of its box. -->
+                      <object class="GtkCheckButton" id="points_check">
+                        <property name="label">o</property>
+                        <signal name="toggled" handler="on_points_toggled"/>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkBox">
+                    <property name="spacing">6</property>
+                    <property name="homogeneous">True</property>
+                    <child>
+                      <object class="GtkButton">
+                        <property name="label">Remove selection</property>
+                        <signal name="clicked" handler="on_remove_clicked"/>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkButton">
+                        <property name="label">Remove failures</property>
+                        <signal name="clicked" handler="on_remove_failures_clicked"/>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkFrame">
+                    <property name="label-xalign">0.5</property>
+                    <property name="vexpand">True</property>
+                    <property name="label-widget">
+                      <object class="GtkLabel">
+                        <property name="label"> STATISTICS </property>
+                      </object>
+                    </property>
+                    <property name="child">
+                      <!-- A read-only edit without a scroll bar: the rest is found by scrolling. -->
+                      <object class="GtkScrolledWindow" id="statistics_scroll">
+                        <property name="hscrollbar-policy">never</property>
+                        <property name="vscrollbar-policy">external</property>
+                        <property name="valign">center</property>
+                        <property name="margin-start">12</property>
+                        <property name="margin-end">12</property>
+                        <property name="margin-top">6</property>
+                        <property name="margin-bottom">6</property>
+                        <property name="child">
+                          <object class="GtkLabel" id="statistics_label">
+                            <property name="xalign">0</property>
+                            <property name="yalign">0</property>
+                            <property name="halign">center</property>
+                            <style>
+                              <class name="progress-statistics"/>
+                            </style>
+                          </object>
+                        </property>
+                      </object>
+                    </property>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkBox">
+                    <property name="spacing">6</property>
+                    <property name="homogeneous">True</property>
+                    <child>
+                      <object class="GtkButton" id="save_button">
+                        <property name="label">Save changes</property>
+                        <property name="sensitive">False</property>
+                        <signal name="clicked" handler="on_save_clicked"/>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkButton" id="close_button">
+                        <property name="label">Close</property>
+                        <signal name="clicked" handler="on_close_clicked"/>
+                        <style>
+                          <class name="suggested-action"/>
+                        </style>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+              </object>
+            </child>
+          </object>
+        </property>
+      </object>
+    </property>
+  </template>
+</interface>

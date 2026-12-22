@@ -1,0 +1,12 @@
+#!@PYTHON@
+
+import signal
+import sys
+
+sys.path.insert(1, "@PKGDATADIR@")
+signal.signal(signal.SIGINT, signal.SIG_DFL)
+
+if __name__ == "__main__":
+    from stamina import main
+
+    sys.exit(main.main())

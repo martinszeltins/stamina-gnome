@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gresources>
+  <gresource prefix="@RESOURCE_PATH@">
+    <file preprocess="xml-stripblanks">window.ui</file>
+    <file preprocess="xml-stripblanks" alias="users_dialog.ui">dialogs/users_dialog.ui</file>
+    <file preprocess="xml-stripblanks" alias="result_dialog.ui">dialogs/result_dialog.ui</file>
+    <file preprocess="xml-stripblanks" alias="book_dialog.ui">dialogs/book_dialog.ui</file>
+    <file preprocess="xml-stripblanks" alias="progress_dialog.ui">dialogs/progress_dialog.ui</file>
+    <file preprocess="xml-stripblanks" alias="settings_dialog.ui">dialogs/settings_dialog.ui</file>
+    <file preprocess="xml-stripblanks" alias="lessons_dialog.ui">dialogs/lessons_dialog.ui</file>
+    <file preprocess="xml-stripblanks" alias="add_text_dialog.ui">dialogs/add_text_dialog.ui</file>
+    <file>style.css</file>
+    <!-- RES/Man&Woman.ico from the original, recolored with the theme. -->
+    <file alias="icons/scalable/actions/stamina-man-woman-symbolic.svg">icons/stamina-man-woman-symbolic.svg</file>
+  </gresource>
+</gresources>

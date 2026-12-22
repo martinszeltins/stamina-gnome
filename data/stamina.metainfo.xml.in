@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>@APP_ID@</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Stamina</name>
+  <summary>Learn touch typing</summary>
+  <description>
+    <p>
+      Stamina is a touch typing tutor with lessons, phrases, an on-screen
+      keyboard, background music and funny sounds.
+    </p>
+  </description>
+  <launchable type="desktop-id">@APP_ID@.desktop</launchable>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="@VERSION@" date="2026-11-04"/>
+  </releases>
+</component>

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Stamina
+Comment=Learn touch typing
+Exec=stamina
+Icon=@APP_ID@
+Terminal=false
+Type=Application
+Categories=Education;GTK;
+Keywords=typing;keyboard;touch;tutor;
+StartupNotify=true

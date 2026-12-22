@@ -1,0 +1,23 @@
+The typing session, users, progress, music playback, and Settings are already in place. What is still missing from the original is the rest of the menus, plus two behaviors on the main window.
+
+**Mode**
+- **Lesson editor** (F4). The menu item is there, and nothing opens. In the original this edits the lesson list and the lesson texts.
+- **Add phrases.** The menu item is there, and nothing opens. In the original this builds a new phrase file from a text file.
+
+**Options**
+- **Keyboard layouts.** The app always uses US English. The original switches layout with F1 and lists every layout from `layouts.ini` (Russian, Ukrainian, German, French, and the rest). Each layout has its own lessons, phrases, and progress file. The language list in the Progress dialog appears only once more than one layout exists.
+- **Playlist editor** (F12). Songs already play, and Next, On/off, and volume work. The original dialog is still missing: add files or a folder, remove songs, drop dead entries, save the list, and preview a snippet.
+
+**Help**
+- **SOS.** The original opens the Stamina help book (`Help.chm`). The Settings Help button is the same gap: it is on the sheet and does not open a topic.
+- **Logical game.** This is a help page (`Bonus/fastmind.htm`), not a game inside the program.
+- **Donation.** A help page (`About/donation.htm`). It is not in the GNOME menu at all.
+- **About.** The original is its own window, with the pictures, the links, and the "Smell-ya-later" goodbye. The port shows a plain About dialog.
+
+**On the main window**
+- **Right-click on the picture.** The original pops up the wallpapers (jpg and bmp) plus Browse. Right-clicking the text border, the clock, the name, or the background (in socks mode) opens the colour popup directly. The Picture page even tells you this works, and it does not yet.
+- **Smart mouse.** When a session starts, the original moves the pointer onto STOP if that option is on. You asked to skip this earlier, and it is still not there. There is no control for it in Settings either. The original kept it as a stored option only.
+
+**Not part of the freeware original**
+- The registration and nag dialogs belong to the trial build. This copy is the freeware one, so they were not in the program you have been using.
+- The Fonts page in Settings is commented out in the original. Font names and sizes are stored in `Options.ini` and the port already uses them, but neither version has a screen for editing them.

@@ -1,0 +1,6 @@
+option(
+  'app_id',
+  type: 'string',
+  value: 'io.github.stamina.Stamina',
+  description: 'Application ID, also used for the desktop file, metainfo and icon names',
+)

@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <requires lib="Adw" version="1.0"/>
+
+  <template class="StaminaWindow" parent="AdwApplicationWindow">
+    <property name="title">Stamina</property>
+    <style>
+      <class name="stamina-window"/>
+    </style>
+    <property name="content">
+      <object class="GtkBox" id="layout_box">
+        <property name="orientation">vertical</property>
+        <child>
+          <object class="GtkBox" id="main_frame">
+            <property name="orientation">vertical</property>
+            <property name="overflow">hidden</property>
+            <style>
+              <class name="main-frame"/>
+            </style>
+            <child>
+              <object class="AdwHeaderBar" id="header_bar">
+                <property name="title-widget">
+                  <object class="AdwWindowTitle" id="window_title">
+                    <property name="title">Stamina</property>
+                  </object>
+                </property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkBox" id="menu_row">
+                <style>
+                  <class name="menu-row"/>
+                </style>
+                <child>
+                  <object class="GtkButton" id="start_button">
+                    <property name="label">START</property>
+                    <style>
+                      <class name="flat"/>
+                      <class name="menu-bar-item"/>
+                      <class name="bold"/>
+                    </style>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkMenuButton">
+                    <property name="menu-model">mode_menu</property>
+                    <property name="has-frame">False</property>
+                    <property name="child">
+                      <object class="GtkLabel">
+                        <property name="label">Mode</property>
+                      </object>
+                    </property>
+                    <style>
+                      <class name="menu-bar-item"/>
+                    </style>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkButton" id="progress_button">
+                    <property name="label">Progress</property>
+                    <property name="action-name">win.progress</property>
+                    <style>
+                      <class name="flat"/>
+                      <class name="menu-bar-item"/>
+                      <class name="bold"/>
+                    </style>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkMenuButton">
+                    <property name="menu-model">options_menu</property>
+                    <property name="has-frame">False</property>
+                    <property name="child">
+                      <object class="GtkLabel">
+                        <property name="label">Options</property>
+                      </object>
+                    </property>
+                    <style>
+                      <class name="menu-bar-item"/>
+                    </style>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkMenuButton">
+                    <property name="menu-model">users_menu</property>
+                    <property name="has-frame">False</property>
+                    <property name="child">
+                      <object class="GtkLabel">
+                        <property name="label">Users</property>
+                      </object>
+                    </property>
+                    <style>
+                      <class name="menu-bar-item"/>
+                    </style>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkMenuButton">
+                    <property name="menu-model">help_menu</property>
+                    <property name="has-frame">False</property>
+                    <property name="child">
+                      <object class="GtkLabel">
+                        <property name="label">Help</property>
+                      </object>
+                    </property>
+                    <style>
+                      <class name="menu-bar-item"/>
+                    </style>
+                  </object>
+                </child>
+              </object>
+            </child>
+            <child>
+              <object class="StaminaStageView" id="stage">
+                <property name="vexpand">True</property>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="StaminaKeyboardView" id="keyboard"/>
+        </child>
+      </object>
+    </property>
+  </template>
+
+  <!-- Labels are the original English strings from Language/en.ini. -->
+  <menu id="mode_menu">
+    <section>
+      <item>
+        <attribute name="label">Lesson</attribute>
+        <attribute name="action">win.mode</attribute>
+        <attribute name="target">lesson</attribute>
+        <attribute name="accel">1</attribute>
+      </item>
+      <item>
+        <attribute name="label">Phrases</attribute>
+        <attribute name="action">win.mode</attribute>
+        <attribute name="target">phrases</attribute>
+        <attribute name="accel">2</attribute>
+      </item>
+      <submenu>
+        <attribute name="label">Other modes</attribute>
+        <section>
+          <item>
+            <attribute name="label">Letters (from the Phrases)</attribute>
+            <attribute name="action">win.mode</attribute>
+            <attribute name="target">letters</attribute>
+            <attribute name="accel">3</attribute>
+          </item>
+          <item>
+            <attribute name="label">ALL characters</attribute>
+            <attribute name="action">win.mode</attribute>
+            <attribute name="target">all-keys</attribute>
+            <attribute name="accel">4</attribute>
+          </item>
+          <item>
+            <attribute name="label">External text file</attribute>
+            <attribute name="action">win.mode</attribute>
+            <attribute name="target">book</attribute>
+            <attribute name="accel">5</attribute>
+          </item>
+        </section>
+        <section>
+          <item>
+            <attribute name="label">Choose an external file…</attribute>
+            <attribute name="action">win.choose-book</attribute>
+          </item>
+        </section>
+      </submenu>
+    </section>
+    <!-- The lessons of Data/lessons.*, filled in by StaminaWindow. -->
+    <section id="lessons_section"/>
+    <section>
+      <item>
+        <attribute name="label">Previous lesson</attribute>
+        <attribute name="action">win.previous-lesson</attribute>
+        <attribute name="accel">Left</attribute>
+      </item>
+      <item>
+        <attribute name="label">Next lesson</attribute>
+        <attribute name="action">win.next-lesson</attribute>
+        <attribute name="accel">Right</attribute>
+      </item>
+    </section>
+    <section>
+      <item>
+        <attribute name="label">Lesson editor…</attribute>
+        <attribute name="action">win.lesson-editor</attribute>
+      </item>
+      <item>
+        <attribute name="label">Add phrases…</attribute>
+        <attribute name="action">win.add-phrases</attribute>
+      </item>
+    </section>
+  </menu>
+
+  <menu id="options_menu">
+    <section>
+      <submenu>
+        <attribute name="label">Layout</attribute>
+        <item>
+          <attribute name="label">Switch</attribute>
+          <attribute name="action">win.switch-layout</attribute>
+        </item>
+      </submenu>
+      <item>
+        <attribute name="label">Keyboard</attribute>
+        <attribute name="action">win.show-keyboard</attribute>
+      </item>
+    </section>
+    <section>
+      <item>
+        <attribute name="label">Playlist…</attribute>
+        <attribute name="action">win.playlist</attribute>
+      </item>
+      <item>
+        <attribute name="label">Next song</attribute>
+        <attribute name="action">win.next-song</attribute>
+        <attribute name="accel">Tab</attribute>
+      </item>
+      <submenu>
+        <attribute name="label">Music volume</attribute>
+        <section>
+          <item>
+            <attribute name="label">On/off</attribute>
+            <attribute name="action">win.music-on-off</attribute>
+          </item>
+        </section>
+        <section>
+          <item>
+            <attribute name="label">Volume up (+10%)</attribute>
+            <attribute name="action">win.volume-up</attribute>
+            <attribute name="accel">Up</attribute>
+          </item>
+          <item>
+            <attribute name="label">Volume down</attribute>
+            <attribute name="action">win.volume-down</attribute>
+            <attribute name="accel">Down</attribute>
+          </item>
+        </section>
+      </submenu>
+    </section>
+    <section>
+      <item>
+        <attribute name="label">Settings…</attribute>
+        <attribute name="action">win.settings</attribute>
+      </item>
+    </section>
+  </menu>
+
+  <menu id="users_menu">
+    <!-- One radio item per student, filled in by StaminaWindow. -->
+    <section id="users_section"/>
+    <section>
+      <item>
+        <attribute name="label">List…</attribute>
+        <attribute name="action">win.users</attribute>
+      </item>
+    </section>
+  </menu>
+
+  <menu id="help_menu">
+    <section>
+      <item>
+        <attribute name="label">SOS…</attribute>
+        <attribute name="action">app.help</attribute>
+      </item>
+      <item>
+        <attribute name="label">Logical game…</attribute>
+        <attribute name="action">app.logical-game</attribute>
+      </item>
+    </section>
+    <section>
+      <item>
+        <attribute name="label">About Stamina…</attribute>
+        <attribute name="action">app.about</attribute>
+      </item>
+    </section>
+  </menu>
+</interface>

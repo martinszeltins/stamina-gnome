@@ -1,0 +1,1085 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <requires lib="Adw" version="1.0"/>
+
+  <!-- COptionsDlg: General, Keyboard, Picture, Sound. Strings from Language/en.ini [SETTINGS]. -->
+  <template class="StaminaSettingsDialog" parent="AdwDialog">
+    <property name="title">Settings</property>
+    <property name="content-width">720</property>
+    <property name="content-height">560</property>
+    <property name="child">
+      <object class="AdwToolbarView">
+        <child type="top">
+          <object class="AdwHeaderBar"/>
+        </child>
+        <property name="content">
+          <object class="GtkBox">
+            <property name="spacing">12</property>
+            <property name="margin-start">12</property>
+            <property name="margin-end">12</property>
+            <property name="margin-bottom">12</property>
+            <child>
+              <object class="GtkBox">
+                <property name="orientation">vertical</property>
+                <property name="spacing">8</property>
+                <property name="hexpand">True</property>
+                <child>
+                  <object class="AdwViewSwitcher">
+                    <property name="stack">stack</property>
+                    <property name="policy">wide</property>
+                  </object>
+                </child>
+                <child>
+                  <object class="AdwViewStack" id="stack">
+                    <property name="vexpand">True</property>
+                    <property name="hhomogeneous">False</property>
+                    <child>
+                      <object class="AdwViewStackPage">
+                        <property name="name">general</property>
+                        <property name="title">  General  </property>
+                        <property name="icon-name">preferences-system-symbolic</property>
+                        <property name="child">
+                          <object class="GtkBox">
+                            <property name="orientation">vertical</property>
+                            <property name="spacing">8</property>
+                            <child>
+                              <object class="GtkFrame">
+                                <property name="child">
+                                  <object class="GtkGrid">
+                                    <property name="row-spacing">8</property>
+                                    <property name="column-spacing">8</property>
+                                    <property name="margin-top">8</property>
+                                    <property name="margin-bottom">8</property>
+                                    <property name="margin-start">8</property>
+                                    <property name="margin-end">8</property>
+                                    <child>
+                                      <object class="GtkLabel" id="timer_label">
+                                        <property name="label">AutoSTOP in...
+(won't work in Lesson mode)</property>
+                                        <property name="xalign">0</property>
+                                        <layout>
+                                          <property name="column">0</property>
+                                          <property name="row">0</property>
+                                        </layout>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="GtkComboBoxText" id="timer_combo">
+                                        <property name="has-entry">True</property>
+                                        <property name="width-request">80</property>
+                                        <layout>
+                                          <property name="column">1</property>
+                                          <property name="row">0</property>
+                                        </layout>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="GtkLabel">
+                                        <property name="label">min</property>
+                                        <property name="xalign">0</property>
+                                        <layout>
+                                          <property name="column">2</property>
+                                          <property name="row">0</property>
+                                        </layout>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="GtkLabel" id="speed_label">
+                                        <property name="label">Display speed in the following format:</property>
+                                        <property name="xalign">0</property>
+                                        <layout>
+                                          <property name="column">0</property>
+                                          <property name="row">1</property>
+                                        </layout>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="GtkComboBoxText" id="units_combo">
+                                        <property name="width-request">80</property>
+                                        <layout>
+                                          <property name="column">1</property>
+                                          <property name="row">1</property>
+                                        </layout>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="GtkCheckButton" id="double_check">
+                                        <property name="label">Double space between sentences (Phrases mode only).</property>
+                                        <layout>
+                                          <property name="column">0</property>
+                                          <property name="row">2</property>
+                                          <property name="column-span">3</property>
+                                        </layout>
+                                      </object>
+                                    </child>
+                                  </object>
+                                </property>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="GtkFrame">
+                                <property name="label-widget">
+                                  <object class="GtkLabel">
+                                    <property name="label"> Text field </property>
+                                    <style>
+                                      <class name="settings-heading"/>
+                                    </style>
+                                  </object>
+                                </property>
+                                <property name="child">
+                                  <object class="GtkBox">
+                                    <property name="orientation">vertical</property>
+                                    <property name="spacing">8</property>
+                                    <property name="margin-top">8</property>
+                                    <property name="margin-bottom">8</property>
+                                    <property name="margin-start">8</property>
+                                    <property name="margin-end">8</property>
+                                    <child>
+                                      <object class="GtkBox">
+                                        <property name="spacing">8</property>
+                                        <child>
+                                          <object class="GtkLabel">
+                                            <property name="label">Font size:</property>
+                                            <property name="xalign">0</property>
+                                            <property name="hexpand">True</property>
+                                          </object>
+                                        </child>
+                                        <child>
+                                          <object class="GtkComboBoxText" id="size_combo">
+                                            <property name="width-request">140</property>
+                                          </object>
+                                        </child>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="GtkBox">
+                                        <property name="spacing">8</property>
+                                        <child>
+                                          <object class="GtkLabel">
+                                            <property name="label">The part with entered text =</property>
+                                            <property name="xalign">0</property>
+                                            <property name="hexpand">True</property>
+                                          </object>
+                                        </child>
+                                        <child>
+                                          <object class="GtkComboBoxText" id="left_combo">
+                                            <property name="width-request">180</property>
+                                          </object>
+                                        </child>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="GtkLabel">
+                                        <property name="label">Colors</property>
+                                        <property name="xalign">0</property>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="StaminaTextSample" id="text_sample">
+                                        <property name="height-request">44</property>
+                                        <property name="hexpand">True</property>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="GtkBox">
+                                        <property name="spacing">12</property>
+                                        <child>
+                                          <object class="GtkButton" id="reset_button">
+                                            <property name="label">Reset</property>
+                                            <property name="valign">center</property>
+                                          </object>
+                                        </child>
+                                        <child>
+                                          <object class="GtkGrid">
+                                            <property name="row-spacing">4</property>
+                                            <property name="column-spacing">8</property>
+                                            <child>
+                                              <object class="GtkLabel">
+                                                <property name="label">Text</property>
+                                                <property name="xalign">1</property>
+                                                <layout>
+                                                  <property name="column">0</property>
+                                                  <property name="row">0</property>
+                                                </layout>
+                                              </object>
+                                            </child>
+                                            <child>
+                                              <object class="StaminaColorButton" id="left_text_button">
+                                                <layout>
+                                                  <property name="column">1</property>
+                                                  <property name="row">0</property>
+                                                </layout>
+                                              </object>
+                                            </child>
+                                            <child>
+                                              <object class="StaminaColorButton" id="right_text_button">
+                                                <layout>
+                                                  <property name="column">2</property>
+                                                  <property name="row">0</property>
+                                                </layout>
+                                              </object>
+                                            </child>
+                                            <child>
+                                              <object class="GtkLabel">
+                                                <property name="label">Background</property>
+                                                <property name="xalign">1</property>
+                                                <layout>
+                                                  <property name="column">0</property>
+                                                  <property name="row">1</property>
+                                                </layout>
+                                              </object>
+                                            </child>
+                                            <child>
+                                              <object class="StaminaColorButton" id="left_bg_button">
+                                                <layout>
+                                                  <property name="column">1</property>
+                                                  <property name="row">1</property>
+                                                </layout>
+                                              </object>
+                                            </child>
+                                            <child>
+                                              <object class="StaminaColorButton" id="right_bg_button">
+                                                <layout>
+                                                  <property name="column">2</property>
+                                                  <property name="row">1</property>
+                                                </layout>
+                                              </object>
+                                            </child>
+                                          </object>
+                                        </child>
+                                        <child>
+                                          <object class="GtkBox">
+                                            <property name="orientation">vertical</property>
+                                            <property name="spacing">4</property>
+                                            <property name="halign">center</property>
+                                            <property name="valign">center</property>
+                                            <child>
+                                              <object class="StaminaColorButton" id="border_button"/>
+                                            </child>
+                                            <child>
+                                              <object class="GtkLabel">
+                                                <property name="label">Border</property>
+                                              </object>
+                                            </child>
+                                          </object>
+                                        </child>
+                                      </object>
+                                    </child>
+                                  </object>
+                                </property>
+                              </object>
+                            </child>
+                          </object>
+                        </property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="AdwViewStackPage">
+                        <property name="name">keyboard</property>
+                        <property name="title">  Keyboard  </property>
+                        <property name="icon-name">input-keyboard-symbolic</property>
+                        <property name="child">
+                          <object class="GtkBox">
+                            <property name="orientation">vertical</property>
+                            <property name="spacing">8</property>
+                            <child>
+                              <object class="GtkFrame">
+                                <property name="child">
+                                  <object class="GtkBox">
+                                    <property name="orientation">vertical</property>
+                                    <property name="spacing">8</property>
+                                    <property name="margin-top">8</property>
+                                    <property name="margin-bottom">8</property>
+                                    <property name="margin-start">8</property>
+                                    <property name="margin-end">8</property>
+                                    <child>
+                                      <object class="GtkCheckButton" id="hide_space_check">
+                                        <property name="label">hide the Space bar</property>
+                                        <property name="halign">start</property>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="GtkBox">
+                                        <property name="spacing">12</property>
+                                        <child>
+                                          <object class="GtkBox">
+                                            <property name="orientation">vertical</property>
+                                            <property name="spacing">4</property>
+                                            <child>
+                                              <object class="GtkLabel">
+                                                <property name="label">Skin:</property>
+                                                <property name="xalign">0</property>
+                                              </object>
+                                            </child>
+                                            <child>
+                                              <object class="GtkScrolledWindow">
+                                                <property name="hscrollbar-policy">never</property>
+                                                <property name="width-request">160</property>
+                                                <property name="height-request">110</property>
+                                                <property name="has-frame">True</property>
+                                                <property name="child">
+                                                  <object class="GtkListBox" id="skin_list">
+                                                    <property name="selection-mode">single</property>
+                                                    <style>
+                                                      <class name="navigation-sidebar"/>
+                                                    </style>
+                                                  </object>
+                                                </property>
+                                              </object>
+                                            </child>
+                                          </object>
+                                        </child>
+                                        <child>
+                                          <object class="GtkFrame">
+                                            <property name="label-widget">
+                                              <object class="GtkLabel">
+                                                <property name="label"> Colors </property>
+                                                <style>
+                                                  <class name="settings-heading"/>
+                                                </style>
+                                              </object>
+                                            </property>
+                                            <property name="hexpand">True</property>
+                                            <property name="child">
+                                              <object class="GtkGrid">
+                                                <property name="row-spacing">6</property>
+                                                <property name="column-spacing">8</property>
+                                                <property name="margin-top">8</property>
+                                                <property name="margin-bottom">8</property>
+                                                <property name="margin-start">8</property>
+                                                <property name="margin-end">8</property>
+                                                <child>
+                                                  <object class="GtkLabel">
+                                                    <property name="label">Letters</property>
+                                                    <property name="xalign">1</property>
+                                                    <property name="hexpand">True</property>
+                                                    <layout>
+                                                      <property name="column">0</property>
+                                                      <property name="row">0</property>
+                                                    </layout>
+                                                  </object>
+                                                </child>
+                                                <child>
+                                                  <object class="StaminaColorButton" id="letters_button">
+                                                    <layout>
+                                                      <property name="column">1</property>
+                                                      <property name="row">0</property>
+                                                    </layout>
+                                                  </object>
+                                                </child>
+                                                <child>
+                                                  <object class="GtkLabel">
+                                                    <property name="label">Current
+letter</property>
+                                                    <property name="xalign">1</property>
+                                                    <layout>
+                                                      <property name="column">0</property>
+                                                      <property name="row">1</property>
+                                                    </layout>
+                                                  </object>
+                                                </child>
+                                                <child>
+                                                  <object class="StaminaColorButton" id="current_button">
+                                                    <layout>
+                                                      <property name="column">1</property>
+                                                      <property name="row">1</property>
+                                                    </layout>
+                                                  </object>
+                                                </child>
+                                                <child>
+                                                  <object class="GtkCheckButton" id="zones_check">
+                                                    <property name="label">Finger
+zones</property>
+                                                    <property name="halign">end</property>
+                                                    <layout>
+                                                      <property name="column">0</property>
+                                                      <property name="row">2</property>
+                                                    </layout>
+                                                  </object>
+                                                </child>
+                                                <child>
+                                                  <object class="StaminaColorButton" id="zone_button">
+                                                    <layout>
+                                                      <property name="column">1</property>
+                                                      <property name="row">2</property>
+                                                    </layout>
+                                                  </object>
+                                                </child>
+                                                <child>
+                                                  <object class="GtkComboBoxText" id="zones_combo">
+                                                    <layout>
+                                                      <property name="column">0</property>
+                                                      <property name="row">3</property>
+                                                      <property name="column-span">2</property>
+                                                    </layout>
+                                                  </object>
+                                                </child>
+                                              </object>
+                                            </property>
+                                          </object>
+                                        </child>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="GtkBox">
+                                        <property name="spacing">8</property>
+                                        <child>
+                                          <object class="GtkLabel">
+                                            <property name="label">Width:</property>
+                                          </object>
+                                        </child>
+                                        <child>
+                                          <object class="GtkSpinButton" id="width_spin">
+                                            <property name="numeric">True</property>
+                                            <property name="width-chars">5</property>
+                                            <property name="adjustment">
+                                              <object class="GtkAdjustment" id="width_adjustment">
+                                                <property name="lower">20</property>
+                                                <property name="upper">105</property>
+                                                <property name="step-increment">1</property>
+                                                <property name="page-increment">5</property>
+                                              </object>
+                                            </property>
+                                          </object>
+                                        </child>
+                                        <child>
+                                          <object class="GtkLabel">
+                                            <property name="label">% of the program window width</property>
+                                            <property name="xalign">0</property>
+                                            <property name="wrap">True</property>
+                                            <property name="hexpand">True</property>
+                                          </object>
+                                        </child>
+                                      </object>
+                                    </child>
+                                  </object>
+                                </property>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="GtkFrame">
+                                <property name="vexpand">True</property>
+                                <property name="child">
+                                  <object class="GtkLabel">
+                                    <property name="label">The current character is the one to be keyed in next. It's best to choose a color for it that contrasts with the surrounding background. For the regular letters the opposite works best i.e. a shade similar to the skin.</property>
+                                    <property name="wrap">True</property>
+                                    <property name="xalign">0</property>
+                                    <property name="yalign">0</property>
+                                    <property name="valign">start</property>
+                                    <property name="vexpand">True</property>
+                                    <property name="margin-top">8</property>
+                                    <property name="margin-bottom">8</property>
+                                    <property name="margin-start">8</property>
+                                    <property name="margin-end">8</property>
+                                  </object>
+                                </property>
+                              </object>
+                            </child>
+                          </object>
+                        </property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="AdwViewStackPage">
+                        <property name="name">picture</property>
+                        <property name="title">  Picture  </property>
+                        <property name="icon-name">image-x-generic-symbolic</property>
+                        <property name="child">
+                          <object class="GtkBox">
+                            <property name="orientation">vertical</property>
+                            <property name="spacing">8</property>
+                            <child>
+                              <object class="GtkFrame">
+                                <property name="child">
+                                  <object class="GtkBox">
+                                    <property name="spacing">12</property>
+                                    <property name="margin-top">8</property>
+                                    <property name="margin-bottom">8</property>
+                                    <property name="margin-start">8</property>
+                                    <property name="margin-end">8</property>
+                                    <child>
+                                      <object class="GtkBox">
+                                        <property name="orientation">vertical</property>
+                                        <property name="spacing">6</property>
+                                        <property name="hexpand">True</property>
+                                        <child>
+                                          <object class="GtkBox">
+                                            <property name="spacing">8</property>
+                                            <child>
+                                              <object class="GtkCheckButton" id="file_radio">
+                                                <property name="label">file</property>
+                                              </object>
+                                            </child>
+                                            <child>
+                                              <object class="GtkButton" id="browse_button">
+                                                <property name="label">Browse...</property>
+                                              </object>
+                                            </child>
+                                          </object>
+                                        </child>
+                                        <child>
+                                          <object class="GtkComboBoxText" id="file_combo">
+                                            <property name="has-entry">True</property>
+                                            <property name="hexpand">True</property>
+                                          </object>
+                                        </child>
+                                        <child>
+                                          <object class="GtkCheckButton" id="desktop_radio">
+                                            <property name="label">desktop</property>
+                                            <property name="group">file_radio</property>
+                                            <property name="halign">start</property>
+                                          </object>
+                                        </child>
+                                        <child>
+                                          <object class="GtkCheckButton" id="socks_radio">
+                                            <property name="label">to match the color of your socks</property>
+                                            <property name="group">file_radio</property>
+                                            <property name="halign">start</property>
+                                          </object>
+                                        </child>
+                                        <child>
+                                          <object class="GtkBox">
+                                            <property name="spacing">8</property>
+                                            <property name="margin-top">8</property>
+                                            <child>
+                                              <object class="GtkLabel">
+                                                <property name="label">Height:</property>
+                                              </object>
+                                            </child>
+                                            <child>
+                                              <object class="GtkSpinButton" id="height_spin">
+                                                <property name="numeric">True</property>
+                                                <property name="width-chars">5</property>
+                                                <property name="adjustment">
+                                                  <object class="GtkAdjustment" id="height_adjustment">
+                                                    <property name="lower">5</property>
+                                                    <property name="upper">100</property>
+                                                    <property name="step-increment">1</property>
+                                                    <property name="page-increment">5</property>
+                                                  </object>
+                                                </property>
+                                              </object>
+                                            </child>
+                                            <child>
+                                              <object class="GtkLabel">
+                                                <property name="label">Width / Height = </property>
+                                              </object>
+                                            </child>
+                                            <child>
+                                              <object class="GtkLabel" id="ratio_label">
+                                                <property name="label">1.0</property>
+                                                <property name="xalign">0</property>
+                                              </object>
+                                            </child>
+                                          </object>
+                                        </child>
+                                        <child>
+                                          <object class="GtkLabel">
+                                            <property name="label">% of the program window width</property>
+                                            <property name="xalign">0</property>
+                                            <property name="wrap">True</property>
+                                          </object>
+                                        </child>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="GtkFrame">
+                                        <property name="label-widget">
+                                          <object class="GtkLabel">
+                                            <property name="label"> Colors </property>
+                                            <style>
+                                              <class name="settings-heading"/>
+                                            </style>
+                                          </object>
+                                        </property>
+                                        <property name="child">
+                                          <object class="GtkGrid">
+                                            <property name="row-spacing">8</property>
+                                            <property name="column-spacing">8</property>
+                                            <property name="margin-top">8</property>
+                                            <property name="margin-bottom">8</property>
+                                            <property name="margin-start">8</property>
+                                            <property name="margin-end">8</property>
+                                            <child>
+                                              <object class="GtkLabel">
+                                                <property name="label">Time bomb</property>
+                                                <property name="xalign">1</property>
+                                                <layout>
+                                                  <property name="column">0</property>
+                                                  <property name="row">0</property>
+                                                </layout>
+                                              </object>
+                                            </child>
+                                            <child>
+                                              <object class="StaminaColorButton" id="clock_button">
+                                                <layout>
+                                                  <property name="column">1</property>
+                                                  <property name="row">0</property>
+                                                </layout>
+                                              </object>
+                                            </child>
+                                            <child>
+                                              <object class="GtkLabel">
+                                                <property name="label">Warrior's name</property>
+                                                <property name="xalign">1</property>
+                                                <layout>
+                                                  <property name="column">0</property>
+                                                  <property name="row">1</property>
+                                                </layout>
+                                              </object>
+                                            </child>
+                                            <child>
+                                              <object class="StaminaColorButton" id="name_button">
+                                                <layout>
+                                                  <property name="column">1</property>
+                                                  <property name="row">1</property>
+                                                </layout>
+                                              </object>
+                                            </child>
+                                            <child>
+                                              <object class="GtkBox" id="socks_row">
+                                                <property name="spacing">8</property>
+                                                <property name="halign">end</property>
+                                                <child>
+                                                  <object class="GtkLabel">
+                                                    <property name="label">Socks</property>
+                                                  </object>
+                                                </child>
+                                                <child>
+                                                  <object class="StaminaColorButton" id="socks_button"/>
+                                                </child>
+                                                <layout>
+                                                  <property name="column">0</property>
+                                                  <property name="row">2</property>
+                                                  <property name="column-span">2</property>
+                                                </layout>
+                                              </object>
+                                            </child>
+                                          </object>
+                                        </property>
+                                      </object>
+                                    </child>
+                                  </object>
+                                </property>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="GtkFrame">
+                                <property name="vexpand">True</property>
+                                <property name="child">
+                                  <object class="GtkLabel">
+                                    <property name="label">Picture as well as colors of the clock, border or name can be changed without going to Settings - just right squeeze the rat on the background in the desired place.</property>
+                                    <property name="wrap">True</property>
+                                    <property name="xalign">0</property>
+                                    <property name="yalign">0</property>
+                                    <property name="valign">start</property>
+                                    <property name="vexpand">True</property>
+                                    <property name="margin-top">8</property>
+                                    <property name="margin-bottom">8</property>
+                                    <property name="margin-start">8</property>
+                                    <property name="margin-end">8</property>
+                                  </object>
+                                </property>
+                              </object>
+                            </child>
+                          </object>
+                        </property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="AdwViewStackPage">
+                        <property name="name">sound</property>
+                        <property name="title">  Sound  </property>
+                        <property name="icon-name">audio-volume-high-symbolic</property>
+                        <property name="child">
+                          <object class="GtkBox">
+                            <property name="orientation">vertical</property>
+                            <property name="spacing">8</property>
+                            <child>
+                              <object class="GtkFrame">
+                                <property name="child">
+                                  <object class="GtkBox">
+                                    <property name="orientation">vertical</property>
+                                    <property name="spacing">6</property>
+                                    <property name="margin-top">8</property>
+                                    <property name="margin-bottom">8</property>
+                                    <property name="margin-start">8</property>
+                                    <property name="margin-end">8</property>
+                                    <child>
+                                      <object class="GtkCheckButton" id="censored_check">
+                                        <property name="label">censorship (no fart, no burp)</property>
+                                        <property name="halign">start</property>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="GtkCheckButton" id="funny_check">
+                                        <property name="halign">start</property>
+                                      </object>
+                                    </child>
+                                  </object>
+                                </property>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="GtkFrame">
+                                <property name="label-widget">
+                                  <object class="GtkLabel">
+                                    <property name="label"> Volume </property>
+                                    <style>
+                                      <class name="settings-heading"/>
+                                    </style>
+                                  </object>
+                                </property>
+                                <property name="child">
+                                  <object class="GtkGrid">
+                                    <property name="row-spacing">6</property>
+                                    <property name="column-spacing">8</property>
+                                    <property name="margin-top">8</property>
+                                    <property name="margin-bottom">8</property>
+                                    <property name="margin-start">8</property>
+                                    <property name="margin-end">8</property>
+                                    <child>
+                                      <object class="GtkLabel">
+                                        <property name="label">Ee-e-rrors</property>
+                                        <property name="xalign">0</property>
+                                        <layout>
+                                          <property name="column">0</property>
+                                          <property name="row">0</property>
+                                        </layout>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="GtkButton" id="ow_play">
+                                        <property name="label">&gt;</property>
+                                        <layout>
+                                          <property name="column">1</property>
+                                          <property name="row">0</property>
+                                        </layout>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="GtkScale" id="ow_scale">
+                                        <property name="draw-value">False</property>
+                                        <property name="hexpand">True</property>
+                                        <property name="width-request">140</property>
+                                        <property name="adjustment">
+                                          <object class="GtkAdjustment" id="ow_adjustment">
+                                            <property name="upper">255</property>
+                                            <property name="step-increment">1</property>
+                                          </object>
+                                        </property>
+                                        <layout>
+                                          <property name="column">2</property>
+                                          <property name="row">0</property>
+                                        </layout>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="GtkLabel">
+                                        <property name="label">Other sounds</property>
+                                        <property name="xalign">0</property>
+                                        <layout>
+                                          <property name="column">0</property>
+                                          <property name="row">1</property>
+                                        </layout>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="GtkButton" id="sound_play">
+                                        <property name="label">&gt;</property>
+                                        <layout>
+                                          <property name="column">1</property>
+                                          <property name="row">1</property>
+                                        </layout>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="GtkScale" id="sound_scale">
+                                        <property name="draw-value">False</property>
+                                        <property name="hexpand">True</property>
+                                        <property name="adjustment">
+                                          <object class="GtkAdjustment" id="sound_adjustment">
+                                            <property name="upper">255</property>
+                                            <property name="step-increment">1</property>
+                                          </object>
+                                        </property>
+                                        <layout>
+                                          <property name="column">2</property>
+                                          <property name="row">1</property>
+                                        </layout>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="GtkBox">
+                                        <property name="spacing">6</property>
+                                        <property name="halign">end</property>
+                                        <child>
+                                          <object class="GtkLabel">
+                                            <property name="label">Menu</property>
+                                          </object>
+                                        </child>
+                                        <child>
+                                          <object class="GtkCheckButton" id="menu_check"/>
+                                        </child>
+                                        <layout>
+                                          <property name="column">0</property>
+                                          <property name="row">2</property>
+                                          <property name="column-span">2</property>
+                                        </layout>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="GtkScale" id="menu_scale">
+                                        <property name="draw-value">False</property>
+                                        <property name="hexpand">True</property>
+                                        <property name="adjustment">
+                                          <object class="GtkAdjustment" id="menu_adjustment">
+                                            <property name="upper">255</property>
+                                            <property name="step-increment">1</property>
+                                          </object>
+                                        </property>
+                                        <layout>
+                                          <property name="column">2</property>
+                                          <property name="row">2</property>
+                                        </layout>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="GtkBox">
+                                        <property name="spacing">6</property>
+                                        <property name="halign">end</property>
+                                        <child>
+                                          <object class="GtkLabel">
+                                            <property name="label">Music</property>
+                                          </object>
+                                        </child>
+                                        <child>
+                                          <object class="GtkCheckButton" id="music_check"/>
+                                        </child>
+                                        <layout>
+                                          <property name="column">0</property>
+                                          <property name="row">3</property>
+                                          <property name="column-span">2</property>
+                                        </layout>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="GtkScale" id="music_scale">
+                                        <property name="draw-value">False</property>
+                                        <property name="hexpand">True</property>
+                                        <property name="adjustment">
+                                          <object class="GtkAdjustment" id="music_adjustment">
+                                            <property name="upper">255</property>
+                                            <property name="step-increment">1</property>
+                                          </object>
+                                        </property>
+                                        <layout>
+                                          <property name="column">2</property>
+                                          <property name="row">3</property>
+                                        </layout>
+                                      </object>
+                                    </child>
+                                  </object>
+                                </property>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="GtkFrame">
+                                <property name="label-widget">
+                                  <object class="GtkLabel">
+                                    <property name="label"> Music (Playlist) </property>
+                                    <style>
+                                      <class name="settings-heading"/>
+                                    </style>
+                                  </object>
+                                </property>
+                                <property name="child">
+                                  <object class="GtkGrid">
+                                    <property name="row-spacing">8</property>
+                                    <property name="column-spacing">8</property>
+                                    <property name="margin-top">8</property>
+                                    <property name="margin-bottom">8</property>
+                                    <property name="margin-start">8</property>
+                                    <property name="margin-end">8</property>
+                                    <child>
+                                      <object class="GtkCheckButton" id="intro_check">
+                                        <property name="label">play fragments</property>
+                                        <layout>
+                                          <property name="column">0</property>
+                                          <property name="row">0</property>
+                                        </layout>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="GtkSpinButton" id="intro_spin">
+                                        <property name="numeric">True</property>
+                                        <property name="width-chars">5</property>
+                                        <property name="adjustment">
+                                          <object class="GtkAdjustment" id="intro_adjustment">
+                                            <property name="upper">9999</property>
+                                            <property name="step-increment">1</property>
+                                            <property name="page-increment">10</property>
+                                          </object>
+                                        </property>
+                                        <layout>
+                                          <property name="column">1</property>
+                                          <property name="row">0</property>
+                                        </layout>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="GtkLabel">
+                                        <property name="label">sec.</property>
+                                        <property name="xalign">0</property>
+                                        <layout>
+                                          <property name="column">2</property>
+                                          <property name="row">0</property>
+                                        </layout>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="GtkLabel">
+                                        <property name="label">Pause between songs:
+(can do a negative)</property>
+                                        <property name="xalign">0</property>
+                                        <layout>
+                                          <property name="column">0</property>
+                                          <property name="row">1</property>
+                                        </layout>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="GtkEntry" id="gap_entry">
+                                        <property name="width-chars">6</property>
+                                        <property name="halign">start</property>
+                                        <layout>
+                                          <property name="column">1</property>
+                                          <property name="row">1</property>
+                                        </layout>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="GtkLabel">
+                                        <property name="label">sec.</property>
+                                        <property name="xalign">0</property>
+                                        <layout>
+                                          <property name="column">2</property>
+                                          <property name="row">1</property>
+                                        </layout>
+                                      </object>
+                                    </child>
+                                  </object>
+                                </property>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="GtkFrame">
+                                <property name="label-widget">
+                                  <object class="GtkLabel">
+                                    <property name="label"> Driver </property>
+                                    <style>
+                                      <class name="settings-heading"/>
+                                    </style>
+                                  </object>
+                                </property>
+                                <property name="child">
+                                  <object class="GtkGrid">
+                                    <property name="row-spacing">8</property>
+                                    <property name="column-spacing">8</property>
+                                    <property name="margin-top">8</property>
+                                    <property name="margin-bottom">8</property>
+                                    <property name="margin-start">8</property>
+                                    <property name="margin-end">8</property>
+                                    <child>
+                                      <object class="GtkLabel">
+                                        <property name="label">Output type:</property>
+                                        <property name="xalign">0</property>
+                                        <layout>
+                                          <property name="column">0</property>
+                                          <property name="row">0</property>
+                                        </layout>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="GtkComboBoxText" id="output_combo">
+                                        <property name="hexpand">True</property>
+                                        <layout>
+                                          <property name="column">1</property>
+                                          <property name="row">0</property>
+                                        </layout>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="GtkLabel">
+                                        <property name="label">Buffer size:</property>
+                                        <property name="xalign">0</property>
+                                        <layout>
+                                          <property name="column">0</property>
+                                          <property name="row">1</property>
+                                        </layout>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="GtkComboBoxText" id="buffer_combo">
+                                        <property name="hexpand">True</property>
+                                        <layout>
+                                          <property name="column">1</property>
+                                          <property name="row">1</property>
+                                        </layout>
+                                      </object>
+                                    </child>
+                                  </object>
+                                </property>
+                              </object>
+                            </child>
+                          </object>
+                        </property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+              </object>
+            </child>
+            <child>
+              <object class="GtkBox">
+                <property name="orientation">vertical</property>
+                <property name="spacing">8</property>
+                <property name="width-request">110</property>
+                <child>
+                  <object class="GtkButton" id="ok_button">
+                    <property name="label">OK</property>
+                    <style>
+                      <class name="suggested-action"/>
+                    </style>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkButton" id="cancel_button">
+                    <property name="label">Cancel</property>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkButton" id="apply_button">
+                    <property name="label">Apply</property>
+                    <property name="sensitive">False</property>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkBox">
+                    <property name="vexpand">True</property>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkButton" id="help_button">
+                    <property name="label">Help</property>
+                  </object>
+                </child>
+              </object>
+            </child>
+          </object>
+        </property>
+      </object>
+    </property>
+  </template>
+</interface>

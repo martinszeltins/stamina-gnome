@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <requires lib="Adw" version="1.0"/>
+
+  <!-- IDD_RESULT_GAME; labels are the original strings from Language/en.ini [RESULT]. -->
+  <template class="StaminaResultDialog" parent="AdwDialog">
+    <property name="title">Result</property>
+    <property name="child">
+      <object class="GtkBox" id="content_box">
+        <property name="focusable">True</property>
+        <style>
+          <class name="result-content"/>
+        </style>
+        <child>
+          <object class="GtkBox">
+            <property name="orientation">vertical</property>
+            <property name="spacing">12</property>
+            <property name="width-request">230</property>
+            <child>
+              <object class="GtkLabel">
+                <property name="label">Result</property>
+                <style>
+                  <class name="result-title"/>
+                </style>
+              </object>
+            </child>
+            <child>
+              <object class="GtkGrid">
+                <property name="row-spacing">6</property>
+                <property name="column-spacing">10</property>
+                <property name="margin-start">12</property>
+                <property name="margin-end">12</property>
+                <property name="column-homogeneous">True</property>
+                <child>
+                  <object class="GtkLabel">
+                    <property name="label">Time:</property>
+                    <property name="xalign">1</property>
+                    <style>
+                      <class name="dim-label"/>
+                    </style>
+                    <layout>
+                      <property name="column">0</property>
+                      <property name="row">0</property>
+                    </layout>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkLabel" id="time_label">
+                    <property name="xalign">0</property>
+                    <layout>
+                      <property name="column">1</property>
+                      <property name="row">0</property>
+                    </layout>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkLabel">
+                    <property name="label">Poked-in:</property>
+                    <property name="xalign">1</property>
+                    <style>
+                      <class name="dim-label"/>
+                    </style>
+                    <layout>
+                      <property name="column">0</property>
+                      <property name="row">1</property>
+                    </layout>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkLabel" id="count_label">
+                    <property name="xalign">0</property>
+                    <layout>
+                      <property name="column">1</property>
+                      <property name="row">1</property>
+                    </layout>
+                  </object>
+                </child>
+              </object>
+            </child>
+            <child>
+              <object class="GtkFrame">
+                <property name="margin-start">12</property>
+                <property name="margin-end">12</property>
+                <style>
+                  <class name="result-figures"/>
+                </style>
+                <property name="child">
+                  <object class="GtkGrid">
+                    <property name="row-spacing">6</property>
+                    <property name="column-spacing">10</property>
+                    <property name="margin-top">12</property>
+                    <property name="margin-bottom">12</property>
+                    <property name="column-homogeneous">True</property>
+                    <child>
+                      <object class="GtkLabel">
+                        <property name="label">Speed:</property>
+                        <property name="xalign">1</property>
+                        <style>
+                          <class name="dim-label"/>
+                        </style>
+                        <layout>
+                          <property name="column">0</property>
+                          <property name="row">0</property>
+                        </layout>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkLabel" id="speed_label">
+                        <property name="xalign">0</property>
+                        <style>
+                          <class name="result-value"/>
+                        </style>
+                        <layout>
+                          <property name="column">1</property>
+                          <property name="row">0</property>
+                        </layout>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkLabel">
+                        <property name="label">Errors:</property>
+                        <property name="xalign">1</property>
+                        <style>
+                          <class name="dim-label"/>
+                        </style>
+                        <layout>
+                          <property name="column">0</property>
+                          <property name="row">1</property>
+                        </layout>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkLabel" id="errors_label">
+                        <property name="xalign">0</property>
+                        <style>
+                          <class name="result-value"/>
+                        </style>
+                        <layout>
+                          <property name="column">1</property>
+                          <property name="row">1</property>
+                        </layout>
+                      </object>
+                    </child>
+                  </object>
+                </property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkBox">
+                <property name="spacing">6</property>
+                <property name="homogeneous">True</property>
+                <property name="vexpand">True</property>
+                <property name="valign">end</property>
+                <property name="margin-start">12</property>
+                <property name="margin-end">12</property>
+                <property name="margin-bottom">12</property>
+                <child>
+                  <object class="GtkButton" id="finish_button">
+                    <property name="label">Finish</property>
+                    <signal name="clicked" handler="on_finish_clicked"/>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkButton" id="resume_button">
+                    <property name="label">Resume</property>
+                    <signal name="clicked" handler="on_resume_clicked"/>
+                    <style>
+                      <class name="suggested-action"/>
+                    </style>
+                  </object>
+                </child>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="GtkBox" id="trend_box">
+            <property name="orientation">vertical</property>
+            <child>
+              <object class="GtkLabel">
+                <property name="label">Tendency</property>
+                <style>
+                  <class name="result-title"/>
+                </style>
+              </object>
+            </child>
+            <child>
+              <object class="GtkFrame">
+                <property name="margin-start">8</property>
+                <property name="margin-end">8</property>
+                <property name="margin-top">8</property>
+                <property name="margin-bottom">8</property>
+                <property name="child">
+                  <object class="StaminaTrendGraph" id="graph">
+                    <property name="width-request">280</property>
+                    <property name="height-request">220</property>
+                  </object>
+                </property>
+              </object>
+            </child>
+          </object>
+        </child>
+      </object>
+    </property>
+  </template>
+</interface>

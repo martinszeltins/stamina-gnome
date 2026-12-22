@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <requires lib="Adw" version="1.0"/>
+
+  <!-- IDD_ADDTEXT. Labels are Language/en.ini [ADDTEXT] and [MISC]. -->
+  <template class="StaminaAddTextDialog" parent="AdwDialog">
+    <property name="title">Adding sentences for the Phrase Mode</property>
+    <property name="content-width">420</property>
+    <property name="child">
+      <object class="AdwToolbarView">
+        <child type="top">
+          <object class="AdwHeaderBar"/>
+        </child>
+        <property name="content">
+          <object class="GtkBox">
+            <property name="orientation">vertical</property>
+            <property name="spacing">12</property>
+            <property name="margin-start">12</property>
+            <property name="margin-end">12</property>
+            <property name="margin-bottom">12</property>
+            <child>
+              <object class="GtkFrame">
+                <property name="label-widget">
+                  <object class="GtkLabel">
+                    <property name="label"> Parameters </property>
+                    <style>
+                      <class name="settings-heading"/>
+                    </style>
+                  </object>
+                </property>
+                <property name="child">
+                  <object class="GtkGrid">
+                    <property name="row-spacing">8</property>
+                    <property name="column-spacing">12</property>
+                    <property name="margin-top">8</property>
+                    <property name="margin-bottom">8</property>
+                    <property name="margin-start">8</property>
+                    <property name="margin-end">8</property>
+                    <child>
+                      <object class="GtkLabel">
+                        <property name="label">Max. sentence length:</property>
+                        <property name="xalign">0</property>
+                        <property name="hexpand">True</property>
+                        <layout>
+                          <property name="column">0</property>
+                          <property name="row">0</property>
+                        </layout>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkSpinButton" id="length_spin">
+                        <property name="numeric">True</property>
+                        <property name="width-chars">5</property>
+                        <property name="adjustment">
+                          <object class="GtkAdjustment" id="length_adjustment">
+                            <property name="lower">10</property>
+                            <property name="upper">200</property>
+                            <property name="step-increment">5</property>
+                            <property name="page-increment">10</property>
+                            <property name="value">120</property>
+                          </object>
+                        </property>
+                        <layout>
+                          <property name="column">1</property>
+                          <property name="row">0</property>
+                        </layout>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkLabel">
+                        <property name="label">Limits the number of consecutive CAPs:</property>
+                        <property name="xalign">0</property>
+                        <property name="wrap">True</property>
+                        <layout>
+                          <property name="column">0</property>
+                          <property name="row">1</property>
+                        </layout>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkSpinButton" id="caps_spin">
+                        <property name="numeric">True</property>
+                        <property name="width-chars">5</property>
+                        <property name="adjustment">
+                          <object class="GtkAdjustment" id="caps_adjustment">
+                            <property name="lower">1</property>
+                            <property name="upper">200</property>
+                            <property name="step-increment">1</property>
+                            <property name="value">4</property>
+                          </object>
+                        </property>
+                        <layout>
+                          <property name="column">1</property>
+                          <property name="row">1</property>
+                        </layout>
+                      </object>
+                    </child>
+                  </object>
+                </property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkFrame">
+                <property name="label-widget">
+                  <object class="GtkLabel">
+                    <property name="label"> Search </property>
+                    <style>
+                      <class name="settings-heading"/>
+                    </style>
+                  </object>
+                </property>
+                <property name="child">
+                  <object class="GtkBox">
+                    <property name="orientation">vertical</property>
+                    <property name="spacing">8</property>
+                    <property name="margin-top">8</property>
+                    <property name="margin-bottom">8</property>
+                    <property name="margin-start">8</property>
+                    <property name="margin-end">8</property>
+                    <child>
+                      <object class="GtkBox">
+                        <property name="spacing">8</property>
+                        <child>
+                          <object class="GtkOverlay">
+                            <property name="hexpand">True</property>
+                            <property name="child">
+                              <object class="GtkProgressBar" id="progress">
+                                <property name="height-request">24</property>
+                              </object>
+                            </property>
+                            <child type="overlay">
+                              <object class="GtkLabel" id="path_label">
+                                <property name="label">Choose any text file</property>
+                                <property name="halign">center</property>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="GtkButton" id="browse_button">
+                            <property name="label">Browse...</property>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkBox">
+                        <property name="spacing">12</property>
+                        <property name="homogeneous">True</property>
+                        <child>
+                          <object class="GtkBox">
+                            <property name="orientation">vertical</property>
+                            <child>
+                              <object class="GtkLabel">
+                                <property name="label">Sentences
+found:</property>
+                                <property name="justify">center</property>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="GtkLabel" id="found_label">
+                                <property name="label">0</property>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="GtkButton" id="add_button">
+                            <property name="label">Add!
+=&gt;</property>
+                            <property name="sensitive">False</property>
+                            <property name="valign">center</property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="GtkBox">
+                            <property name="orientation">vertical</property>
+                            <child>
+                              <object class="GtkLabel">
+                                <property name="label">Current number of sentences:</property>
+                                <property name="justify">center</property>
+                                <property name="wrap">True</property>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="GtkLabel" id="current_label">
+                                <property name="label">0</property>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                  </object>
+                </property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkButton" id="close_button">
+                <property name="label">I ain't doing it no more</property>
+                <property name="halign">center</property>
+              </object>
+            </child>
+          </object>
+        </property>
+      </object>
+    </property>
+  </template>
+</interface>
